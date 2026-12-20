@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0b1f44;
+  }
+
+  body {
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #0b1f44;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.26em] text-[#147A0C];
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #0a328c 0%, #46b81a 100%);
+  }
+
+  .display-heading {
+    @apply font-serif font-medium leading-[1.02] tracking-[-0.025em];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0A328C] px-7 py-3.5 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-editorial transition-all duration-300 hover:bg-[#1E9B12] hover:shadow-greenGlow hover:-translate-y-0.5;
+  }
+
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#147A0C] to-[#46B81A] px-7 py-3.5 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-greenGlow transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#0A328C]/25 bg-white px-7 py-3.5 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A328C] transition-all duration-300 hover:border-[#1E9B12] hover:bg-[#EAF7E6] hover:text-[#147A0C];
+  }
+
+  .logo-swoosh-bar {
+    background: linear-gradient(90deg, #0a328c 0%, #1550c4 45%, #1e9b12 78%, #46b81a 100%);
+  }
+}
+
+/* Smooth fade reveal for hero */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-reveal-delay-2 {
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-reveal-delay-3 {
+  animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f8fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9c9e2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0a328c;
+}
+
+/* Hide scrollbars inside horizontal pill rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
