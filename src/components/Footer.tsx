@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, getWhatsAppUrl } from "@/data/siteConfig";
-import { MapPin, Phone, Mail, Clock, RotateCcw, ArrowUpRight, MessageCircle } from "lucide-react";
+import { Phone, Mail, Clock, RotateCcw, ArrowUpRight, MessageCircle } from "lucide-react";
 import { useInquiry } from "@/context/InquiryContext";
 
 interface FooterProps {
@@ -138,22 +138,35 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
             </div>
           </div>
 
-          {/* Office Placeholder Details */}
+          {/* Direct Contact */}
           <div className="lg:col-span-3">
             <h4 className="font-sans text-[11px] font-bold uppercase tracking-[0.24em] text-[#46B81A] mb-5">
-              Office & Contact
+              Contact Us
             </h4>
             <div className="space-y-4 font-sans text-sm text-white/75">
-              <div className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-[#46B81A] shrink-0 mt-0.5" />
-                <p className="leading-relaxed">
-                  {siteConfig.contact.address.line1}
-                  <br />
-                  {siteConfig.contact.address.line2}
-                  <br />
-                  {siteConfig.contact.address.city} {siteConfig.contact.address.pincode}
-                </p>
+              <div className="space-y-2">
+                <a
+                  href={`tel:${siteConfig.contact.phone}`}
+                  className="flex items-center gap-2.5 font-mono font-semibold text-white hover:text-[#46B81A] transition-colors"
+                >
+                  <Phone size={15} className="text-[#46B81A] shrink-0" />
+                  <span>{siteConfig.contact.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`tel:${siteConfig.contact.secondaryPhone}`}
+                  className="flex items-center gap-2.5 font-mono font-semibold text-white hover:text-[#46B81A] transition-colors"
+                >
+                  <Phone size={15} className="text-[#46B81A] shrink-0" />
+                  <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
               </div>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="flex items-center gap-2.5 text-white/80 hover:text-[#46B81A] transition-colors break-all"
+              >
+                <Mail size={15} className="text-[#46B81A] shrink-0" />
+                <span>{siteConfig.contact.email}</span>
+              </a>
               <div className="flex items-center gap-2.5">
                 <Clock size={16} className="text-[#46B81A] shrink-0" />
                 <p>{siteConfig.contact.hours}</p>

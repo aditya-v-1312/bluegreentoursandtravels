@@ -15,22 +15,16 @@ export interface SiteConfig {
   subTagline: string;
   legal: {
     entityName: string;
-    registrationNote: string;
   };
   departments: DepartmentContact[];
   contact: {
     phone: string;
     phoneDisplay: string;
+    secondaryPhone: string;
+    secondaryPhoneDisplay: string;
     whatsappNumber: string;
     email: string;
     website: string;
-    address: {
-      line1: string;
-      line2: string;
-      city: string;
-      pincode: string;
-      full: string;
-    };
     hours: string;
   };
   social: {
@@ -42,7 +36,6 @@ export interface SiteConfig {
 
 /**
  * BlueGreen™ Tours and Travel — Centralized Brand & Contact Configuration
- * Replace the placeholder phone numbers, emails, and address below with your live details.
  */
 export const siteConfig: SiteConfig = {
   name: "BlueGreen Tours and Travel",
@@ -52,16 +45,15 @@ export const siteConfig: SiteConfig = {
     "Curated domestic and international holidays, flights, hotels, and visa assistance — crafted with care around every traveler.",
   legal: {
     entityName: "BlueGreen™ Tours and Travel",
-    registrationNote: "Update with your registration / GST details in src/data/siteConfig.ts",
   },
   departments: [
     {
       id: "ticketing",
       title: "Flights & Visa Desk",
       badge: "Flights · Rail · Visas",
-      phone: "+910000000001",
-      phoneDisplay: "+91 00000 00001",
-      email: "flights@bluegreentours.example",
+      phone: "+917737187877",
+      phoneDisplay: "+91 77371 87877",
+      email: "Bluegreentourandtravel@gmail.com",
       description:
         "Domestic & international airfare, rail ticketing, and end-to-end tourist and business visa support.",
     },
@@ -69,9 +61,9 @@ export const siteConfig: SiteConfig = {
       id: "tours",
       title: "Custom Tours Desk",
       badge: "Curated · Tailor-Made",
-      phone: "+910000000002",
-      phoneDisplay: "+91 00000 00002",
-      email: "tours@bluegreentours.example",
+      phone: "+918005974559",
+      phoneDisplay: "+91 80059 74559",
+      email: "Bluegreentourandtravel@gmail.com",
       description:
         "Bespoke India and international itineraries crafted around your pace, dates, and travel style.",
     },
@@ -79,26 +71,21 @@ export const siteConfig: SiteConfig = {
       id: "holidays",
       title: "Holidays & Stays Desk",
       badge: "Packages · Hotels · Honeymoons",
-      phone: "+910000000003",
-      phoneDisplay: "+91 00000 00003",
-      email: "holidays@bluegreentours.example",
+      phone: "+917737187877",
+      phoneDisplay: "+91 77371 87877",
+      email: "Bluegreentourandtravel@gmail.com",
       description:
         "Handpicked 3★ to 5★ hotel stays, family holidays, honeymoon retreats, and urgent booking assistance.",
     },
   ],
   contact: {
-    phone: "+910000000000",
-    phoneDisplay: "+91 00000 00000",
-    whatsappNumber: "910000000000",
-    email: "hello@bluegreentours.example",
+    phone: "+917737187877",
+    phoneDisplay: "+91 77371 87877",
+    secondaryPhone: "+918005974559",
+    secondaryPhoneDisplay: "+91 80059 74559",
+    whatsappNumber: "917737187877",
+    email: "Bluegreentourandtravel@gmail.com",
     website: "www.bluegreentours.example",
-    address: {
-      line1: "Your Office Suite & Building",
-      line2: "Street / Main Road",
-      city: "Your City, State",
-      pincode: "000000",
-      full: "Your Office Suite & Building, Street / Main Road, Your City, State 000000",
-    },
     hours: "Mon – Sat · 10:00 AM – 7:00 PM IST",
   },
   social: {

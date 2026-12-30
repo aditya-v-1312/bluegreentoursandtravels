@@ -8,7 +8,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import { siteConfig } from "@/data/siteConfig";
 import { travelImages } from "@/data/images";
 import { useInquiry } from "@/context/InquiryContext";
-import { Plane, Compass, Palmtree, MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
+import { Plane, Compass, Palmtree, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
 
 export default function AboutPage() {
   const { openInquiry } = useInquiry();
@@ -118,24 +118,38 @@ export default function AboutPage() {
             ))}
           </div>
 
-          {/* Office Placeholder Card */}
+          {/* Direct Contact Card */}
           <div className="mt-12 rounded-3xl border border-[#DDE6F2] bg-white p-8 shadow-card grid grid-cols-1 gap-6 md:grid-cols-2 items-center">
             <div>
-              <p className="eyebrow mb-2">Office Details</p>
-              <h3 className="font-serif text-3xl font-medium text-[#0B1F44]">Visit or write to us</h3>
+              <p className="eyebrow mb-2">Get in Touch</p>
+              <h3 className="font-serif text-3xl font-medium text-[#0B1F44]">Call or write to us</h3>
               <p className="mt-2 font-sans text-sm text-[#4A5A75]">
-                Currently displaying placeholder office details. Update them in{" "}
-                <code className="rounded bg-[#EEF4FA] px-1.5 py-0.5 text-[#0A328C]">
-                  src/data/siteConfig.ts
-                </code>.
+                Reach our team directly for custom holiday packages, flights, hotel bookings, or visa assistance.
               </p>
             </div>
             <div className="space-y-3 font-sans text-sm text-[#0B1F44]">
-              <p className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-[#1E9B12] shrink-0 mt-0.5" />
-                <span>{siteConfig.contact.address.full}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
+              <a
+                href={`tel:${siteConfig.contact.phone}`}
+                className="flex items-center gap-2.5 font-mono font-bold text-[#0A328C] hover:text-[#1E9B12] transition-colors"
+              >
+                <Phone size={16} className="text-[#1E9B12] shrink-0" />
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
+              <a
+                href={`tel:${siteConfig.contact.secondaryPhone}`}
+                className="flex items-center gap-2.5 font-mono font-bold text-[#0A328C] hover:text-[#1E9B12] transition-colors"
+              >
+                <Phone size={16} className="text-[#1E9B12] shrink-0" />
+                <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+              </a>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="flex items-center gap-2.5 font-medium text-[#0B1F44] hover:text-[#0A328C] transition-colors break-all"
+              >
+                <Mail size={16} className="text-[#0A328C] shrink-0" />
+                <span>{siteConfig.contact.email}</span>
+              </a>
+              <p className="flex items-center gap-2.5 text-[#4A5A75]">
                 <Clock size={16} className="text-[#0A328C] shrink-0" />
                 <span>{siteConfig.contact.hours}</span>
               </p>
